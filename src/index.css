@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-technical: "Space Grotesk", sans-serif;
+
+  --color-background: #131313;
+  --color-surface: #131313;
+  --color-surface-dim: #131313;
+  --color-surface-bright: #393939;
+  --color-surface-container: #1f1f1f;
+  --color-surface-container-low: #1b1b1b;
+  --color-surface-container-lowest: #0e0e0e;
+  
+  --color-primary: #ffffff;
+  --color-accent: #C5FF41;
+  --color-accent-dim: #a1d80e;
+  --color-accent-bright: #bcf537;
+  
+  --color-on-surface: #e2e2e2;
+  --color-on-surface-variant: #c3c9af;
+  
+  --border-radius-DEFAULT: 0.125rem;
+  --border-radius-lg: 0.25rem;
+  --border-radius-xl: 0.5rem;
+  --border-radius-full: 9999px;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-sans antialiased;
+    cursor: crosshair;
+  }
+}
+
+@layer utilities {
+  .grid-overlay {
+    background-size: 64px 64px;
+    background-image: linear-gradient(to right, rgba(153, 143, 143, 0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(153, 143, 143, 0.05) 1px, transparent 1px);
+  }
+
+  .glass-panel {
+    @apply backdrop-blur-[24px] bg-neutral-900/70;
+  }
+
+  .technical-border {
+    @apply border border-neutral-800/50;
+  }
+
+  .text-technical-xs {
+    @apply font-technical text-[12px] leading-tight tracking-[0.1em] font-normal uppercase;
+  }
+
+  .text-technical-sm {
+    @apply font-technical text-[14px] leading-tight tracking-[0.05em] font-medium uppercase;
+  }
+
+  .text-headline-xl {
+    @apply font-sans text-[64px] leading-[1.1] tracking-[-0.04em] font-bold uppercase;
+  }
+
+  .text-headline-lg {
+    @apply font-sans text-[40px] leading-[1.2] tracking-[-0.02em] font-semibold uppercase;
+  }
+
+  .text-headline-md {
+    @apply font-sans text-[24px] leading-[1.4] tracking-[-0.01em] font-medium uppercase;
+  }
+}
+
+@keyframes infinite-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 20s linear infinite;
+}
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}
