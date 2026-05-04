@@ -18,10 +18,11 @@ import { Contact } from "./views/Contact";
 // Data
 import { NAV_LINKS } from "./data/constants";
 
+const resumePdfUrl = new URL("./data/Saransh_Resume.pdf", import.meta.url).href;
+
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const resumePdfUrl = "/Users/saranshmehra/Downloads/saransh-mehra---technical-portfolio/src/data/Saransh_Resume .pdf";
   // Close menu on route change
   useEffect(() => {
     setIsMenuOpen(false);
@@ -101,7 +102,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         <a
           href={resumePdfUrl}
           download="Saransh_Resume.pdf"
-          className="font-mono text-[10px] text-neutral-500 hover:text-white transition-all uppercase tracking-widest underline underline-offset-4"
+          className="font-mono text-[10px] text-accent animate-[pulse_1.2s_ease-in-out_infinite] drop-shadow-[0_0_8px_rgba(0,255,214,0.75)] hover:text-white hover:drop-shadow-[0_0_14px_rgba(255,255,255,0.95)] hover:scale-105 transition-all duration-300 uppercase tracking-widest underline underline-offset-4"
         >
           Resume.pdf
         </a>
